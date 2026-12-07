@@ -1,0 +1,6 @@
+{
+  "name": "World Family Bar — Live 3D Quiz & Music Show",
+  "description": "Installable real-time multiplayer 3D quiz & YouTube song-guessing show PWA for World Family Bar in Fisterra (Avenida da Coruña 63), featuring ES/EN/DE live translation, millisecond buzzer with 5-second steal, Millionaire A/B/C/D rounds, and a Three.js Cabo Fisterra beamer stage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

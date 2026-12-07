@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #07111F;
+  --color-surface: #0F1E33;
+  --color-surface-elevated: #162A45;
+  --color-primary: #F5A524;
+  --color-accent: #E85D3F;
+  --color-secondary: #2EC4B6;
+  --color-success: #22C55E;
+  --color-foreground: #F7F3EB;
+  --color-muted: #9FB1C8;
+
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --background: #07111F;
+  --surface: #0F1E33;
+  --surface-elevated: #162A45;
+  --border: rgba(248, 213, 148, 0.14);
+  --primary: #F5A524;
+  --accent: #E85D3F;
+  --secondary: #2EC4B6;
+  --success: #22C55E;
+  --foreground: #F7F3EB;
+  --muted: #9FB1C8;
+}
+
+html,
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  letter-spacing: 0.008em;
+  overflow-x: clip;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.border-warm {
+  border-color: rgba(248, 213, 148, 0.14);
+}
+
+.border-warm-strong {
+  border-color: rgba(248, 213, 148, 0.28);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Tactile Buzzer bevel highlight */
+.buzzer-pad {
+  background: radial-gradient(circle at 35% 28%, #FF7A59 0%, #E85D3F 48%, #B2371E 100%);
+  box-shadow:
+    0 12px 0 #7C2210,
+    0 20px 44px rgba(232, 93, 63, 0.35),
+    inset 0 4px 12px rgba(255, 240, 220, 0.35);
+  transition: transform 110ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 110ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.buzzer-pad:active:not(:disabled),
+.buzzer-pad-pressed {
+  transform: translateY(8px) scale(0.985);
+  box-shadow:
+    0 4px 0 #7C2210,
+    0 8px 20px rgba(232, 93, 63, 0.28),
+    inset 0 4px 14px rgba(0, 0, 0, 0.28);
+}
+
+.buzzer-pad-steal {
+  background: radial-gradient(circle at 35% 28%, #FFC25A 0%, #F5A524 48%, #B86F06 100%);
+  box-shadow:
+    0 12px 0 #7A4802,
+    0 20px 44px rgba(245, 165, 36, 0.4),
+    inset 0 4px 12px rgba(255, 250, 230, 0.45);
+}
+
+.buzzer-pad-locked {
+  background: radial-gradient(circle at 35% 28%, #253A56 0%, #162A45 60%, #0E1B2E 100%);
+  box-shadow:
+    0 6px 0 #091321,
+    inset 0 2px 6px rgba(255, 255, 255, 0.08);
+}
+
+/* Diamond chamfered Millionaire option */
+.millionaire-hex {
+  clip-path: polygon(16px 0%, calc(100% - 16px) 0%, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0% 50%);
+}
+
+/* Floating reaction animation on Beamer */
+@keyframes floatReaction {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.7);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(-20px) scale(1.08);
+  }
+  80% {
+    opacity: 0.95;
+    transform: translateY(-340px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-440px) scale(0.85);
+  }
+}
+
+.animate-float-reaction {
+  animation: floatReaction 3.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-reaction {
+    animation-duration: 0.6s;
+  }
+  .buzzer-pad {
+    transition: none;
+  }
+}
+
+/* Focus ring */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #F5A524;
+  outline-offset: 2px;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #07111F;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(159, 177, 200, 0.25);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 165, 36, 0.45);
+}
+
+@media print {
+  html,
+  body {
+    background-color: #07111F !important;
+    color: #F7F3EB !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
